@@ -34,10 +34,10 @@
   50%       { opacity: 0.55; transform: scale(1.08); }
 }
 
-/* Shimmer sweep (applied via ::after on cards) */
+/* Shimmer sweep (applied via ::after on cards — requires position:absolute on target) */
 @keyframes shimmerSweep {
-  0%   { left: -100%; }
-  100% { left: 150%; }
+  0%   { transform: translateX(-100%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
 }
 
 /* Reduce motion: disable all animations */

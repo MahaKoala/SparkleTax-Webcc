@@ -71,5 +71,7 @@
 }
 
 /* ── Touch targets (applies to all sizes) ── */
-button, a, [role="button"] { min-height: 44px; }
+button, [role="button"],
+.btn-gold, .btn-ghost, .btn-ghost-gold,
+.nav-hamburger, .pkg-btn { min-height: 44px; }
 nav a { min-height: 44px; display: inline-flex; align-items: center; }

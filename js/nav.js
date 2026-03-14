@@ -6,12 +6,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (!hamburger || !overlay) return;
 
+  function getFocusable() {
+    return Array.from(overlay.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])'));
+  }
+
+  function trapFocus(e) {
+    const focusable = getFocusable();
+    const first = focusable[0];
+    const last  = focusable[focusable.length - 1];
+    if (e.key === 'Tab') {
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  }
+
   function openMenu() {
     overlay.classList.add('open');
     hamburger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
-    // Focus first link for keyboard users
-    const firstLink = overlay.querySelector('a, button');
+    overlay.addEventListener('keydown', trapFocus);
+    const firstLink = getFocusable()[0];
     if (firstLink) firstLink.focus();
   }
 
@@ -19,6 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
     overlay.classList.remove('open');
     hamburger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    overlay.removeEventListener('keydown', trapFocus);
     hamburger.focus();
   }
 
