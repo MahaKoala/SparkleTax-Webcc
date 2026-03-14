@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Transparent tax service pricing from Sparkle Tax Advisory. Essential from $150, Complete Individual from $375, Business &amp; Advisory from $750.">
+  <title>Packages &amp; Pricing | Sparkle Tax Advisory</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .page-hero { padding:80px var(--gutter) 64px;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(139,92,246,0.15) 0%,transparent 60%);border-bottom:1px solid rgba(255,255,255,0.06); }
+    .page-hero .badge { margin-bottom:20px; }
+    .page-hero h1 { font-size:clamp(32px,5vw,56px);margin-bottom:14px; }
+    .page-hero p { color:var(--text-secondary);font-size:17px;max-width:580px;margin:0 auto; }
+    .packages-full { display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start; }
+    .pkg-full { padding:40px 32px;position:relative;transition:transform 0.25s; }
+    .pkg-full:hover { transform:translateY(-6px); }
+    .pkg-full.featured { background:rgba(251,191,36,0.06);border-color:rgba(251,191,36,0.3);box-shadow:0 0 60px rgba(251,191,36,0.1),0 20px 60px rgba(0,0,0,0.3);animation:borderGlow 3s ease-in-out infinite; }
+    .pkg-popular { position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold-grad);color:#0f0c29;font-size:10px;font-weight:800;padding:4px 18px;border-radius:12px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 16px rgba(251,191,36,0.4); }
+    .pkg-tier { color:var(--text-muted);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px; }
+    .pkg-name { font-size:22px;font-weight:800;margin-bottom:8px; }
+    .pkg-price { font-size:52px;font-weight:900;color:var(--gold-primary);line-height:1;margin:20px 0 4px; }
+    .pkg-price sup { font-size:22px;vertical-align:super;font-weight:600; }
+    .pkg-from { color:var(--text-muted);font-size:12px;margin-bottom:28px; }
+    .pkg-divider { height:1px;background:rgba(255,255,255,0.08);margin-bottom:24px; }
+    .pkg-features-full { list-style:none;margin-bottom:32px; }
+    .pkg-features-full li { display:flex;align-items:flex-start;gap:10px;color:var(--text-secondary);font-size:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05); }
+    .pkg-features-full li::before { content:"✦";color:var(--gold-primary);font-size:10px;flex-shrink:0;margin-top:4px; }
+    .pkg-features-full li strong { color:rgba(255,255,255,0.85);font-weight:600; }
+    .pkg-cta-btn { width:100%;padding:16px;border-radius:var(--radius-md);font-size:15px;font-weight:700;cursor:pointer;text-align:center;transition:background 0.2s; }
+    .pkg-cta-btn.outline { background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);color:var(--gold-primary); }
+    .pkg-cta-btn.outline:hover { background:rgba(251,191,36,0.2); }
+    .pkg-cta-btn.solid { background:var(--gold-grad);color:#0f0c29;border:none;box-shadow:0 8px 24px rgba(251,191,36,0.35); }
+    .pkg-cta-btn.solid:hover { box-shadow:0 12px 32px rgba(251,191,36,0.5); }
+    .pricing-note { text-align:center;color:var(--text-muted);font-size:13px;margin-top:32px;line-height:1.8; }
+    .compare-section { background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06); }
+    .compare-table { width:100%;border-collapse:collapse;font-size:14px; }
+    .compare-table th { color:var(--text-secondary);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.08); }
+    .compare-table th:not(:first-child) { text-align:center; }
+    .compare-table td { padding:14px 20px;color:var(--text-secondary);border-bottom:1px solid rgba(255,255,255,0.04); }
+    .compare-table td:not(:first-child) { text-align:center; }
+    .compare-table tr:hover td { background:rgba(255,255,255,0.02); }
+    .compare-table .check { color:var(--gold-primary);font-size:16px; }
+    .compare-table .dash { color:var(--text-muted);font-size:12px; }
+    .compare-table .col-featured { background:rgba(251,191,36,0.04); }
+    @media (max-width:768px) { .packages-full { grid-template-columns:1fr; } .pkg-full.featured { order:-1; } }
+    .cta-section { text-align:center;padding:80px 56px;position:relative;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(251,191,36,0.03) 50%,transparent);border-top:1px solid rgba(251,191,36,0.1);border-bottom:1px solid rgba(251,191,36,0.1); }
+    .cta-glow { position:absolute;width:400px;height:400px;background:rgba(251,191,36,0.06);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);filter:blur(80px); }
+    .cta-section h2,.cta-section p,.cta-btns { position:relative;z-index:1; }
+    .cta-section p { color:var(--text-secondary);font-size:17px;margin:16px auto 36px;max-width:520px; }
+    .cta-btns { display:flex;gap:16px;justify-content:center;flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Sparkle Tax Advisory home">
+      <svg width="36" height="36" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false">
+        <path d="M19 2C19 2 20.5 10 22 14C26 15.5 34 17 36 19C34 21 26 22.5 22 24C20.5 28 19 36 19 36C19 36 17.5 28 16 24C12 22.5 4 21 2 19C4 17 12 15.5 16 14C17.5 10 19 2 19 2Z" fill="url(#ng4)"/>
+        <path d="M19 9C19 9 19.7 13.5 20.4 15.6C22.5 16.3 27 17.2 29 19C27 20.8 22.5 21.7 20.4 22.4C19.7 24.5 19 29 19 29C19 29 18.3 24.5 17.6 22.4C15.5 21.7 11 20.8 9 19C11 17.2 15.5 16.3 17.6 15.6C18.3 13.5 19 9 19 9Z" fill="rgba(255,255,255,0.28)"/>
+        <defs><linearGradient id="ng4" x1="2" y1="2" x2="36" y2="36"><stop offset="0%" stop-color="#fbbf24"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+      </svg>
+      <span class="nav-logo-text"><span class="text-gold">Sparkle</span> Tax Advisory</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="segments.html">Segments</a></li>
+      <li><a href="packages.html" aria-current="page">Packages</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="https://sparkletax.clientportal.com" class="btn-gold nav-signin" target="_blank" rel="noopener noreferrer">Sign In &#8594;</a>
+    <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-overlay">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div id="nav-overlay" class="nav-overlay" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <button type="button" class="nav-overlay-close" id="nav-overlay-close" aria-label="Close navigation menu">&#215;</button>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="segments.html">Segments</a>
+    <a href="packages.html">Packages</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://sparkletax.clientportal.com" class="btn-gold" target="_blank" rel="noopener noreferrer">Sign In &#8594;</a>
+  </div>
+
+  <main id="main">
+    <section class="page-hero" aria-label="Packages hero">
+      <div class="badge">&#10022; Packages &amp; Pricing</div>
+      <h1>Transparent <span class="text-gold">Pricing</span></h1>
+      <p>No hidden fees. No billing surprises. Every package includes direct access to Mo K. and your secure Canopy client portal.</p>
+    </section>
+
+    <!-- PACKAGE CARDS -->
+    <section class="section" aria-labelledby="packages-heading">
+      <h2 id="packages-heading" class="sr-only">Package Options</h2>
+      <div class="packages-full">
+
+        <div class="pkg-full glass-card">
+          <p class="pkg-tier">Tier 1</p>
+          <h3 class="pkg-name">Essential Simple Return</h3>
+          <p class="pkg-price"><sup>$</sup>150</p>
+          <p class="pkg-from">Starting from &#183; complexity may vary</p>
+          <div class="pkg-divider" aria-hidden="true"></div>
+          <ul class="pkg-features-full" aria-label="Essential package inclusions">
+            <li><strong>Federal 1040 return</strong> &#8212; standard or simple itemized</li>
+            <li><strong>W-2 &amp; basic 1099 income</strong> &#8212; wages, interest, dividends</li>
+            <li><strong>Standard deduction</strong> applied automatically</li>
+            <li><strong>Secure e-file</strong> direct to the IRS</li>
+            <li><strong>Canopy client portal access</strong> for document upload</li>
+            <li>Email confirmation of acceptance</li>
+          </ul>
+          <button type="button" class="pkg-cta-btn outline" data-contact data-contact-subject="Essential Simple Return &#8212; Sparkle Tax Advisory">Get Started &#8594;</button>
+        </div>
+
+        <div class="pkg-full featured glass-card">
+          <span class="pkg-popular">&#10022; Most Popular</span>
+          <p class="pkg-tier">Tier 2</p>
+          <h3 class="pkg-name">Complete Individual Tax Package</h3>
+          <p class="pkg-price"><sup>$</sup>375</p>
+          <p class="pkg-from">Starting from &#183; complexity may vary</p>
+          <div class="pkg-divider" aria-hidden="true"></div>
+          <ul class="pkg-features-full" aria-label="Complete individual package inclusions">
+            <li><strong>Federal + state return(s)</strong> &#8212; all required states</li>
+            <li><strong>Itemized deductions</strong> &#8212; mortgage, charitable, medical</li>
+            <li><strong>Investment &amp; crypto income</strong> &#8212; Schedule D, 1099-B, 8949</li>
+            <li><strong>Education credits</strong> &#8212; American Opportunity, Lifetime Learning</li>
+            <li><strong>Advisory consultation</strong> &#8212; 30-min strategy session included</li>
+            <li><strong>Priority Canopy portal access</strong> &#8212; faster turnaround</li>
+            <li>Self-employment income (Schedule C)</li>
+            <li>Rental income (Schedule E)</li>
+          </ul>
+          <button type="button" class="pkg-cta-btn solid" data-contact data-contact-subject="Complete Individual Package &#8212; Sparkle Tax Advisory">Get Started &#8594;</button>
+        </div>
+
+        <div class="pkg-full glass-card">
+          <p class="pkg-tier">Tier 3</p>
+          <h3 class="pkg-name">Business &amp; Advisory Package</h3>
+          <p class="pkg-price"><sup>$</sup>750</p>
+          <p class="pkg-from">Starting from &#183; complexity may vary</p>
+          <div class="pkg-divider" aria-hidden="true"></div>
+          <ul class="pkg-features-full" aria-label="Business package inclusions">
+            <li><strong>Business return</strong> &#8212; LLC, S-Corp, sole prop (1120S, 1065, Sch C)</li>
+            <li><strong>Schedule C, E, or K-1</strong> pass-through income</li>
+            <li><strong>Year-round advisory access</strong> &#8212; call or message anytime</li>
+            <li><strong>Quarterly tax planning</strong> &#8212; estimated payments &amp; strategy</li>
+            <li><strong>QuickBooks review</strong> &#8212; bookkeeping accuracy check</li>
+            <li><strong>Priority response &amp; portal</strong> &#8212; same-day responses</li>
+            <li>Entity structure optimization advice</li>
+            <li>Year-end tax minimization strategy</li>
+          </ul>
+          <button type="button" class="pkg-cta-btn outline" data-contact data-contact-subject="Business &amp; Advisory Package &#8212; Sparkle Tax Advisory">Get Started &#8594;</button>
+        </div>
+
+      </div>
+
+      <p class="pricing-note">All prices are <strong>starting from</strong> rates. Final pricing depends on return complexity, number of states, and additional schedules required.<br>You will receive a clear quote before any work begins &#8212; no surprises.</p>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="compare-section" aria-labelledby="compare-heading">
+      <div class="section">
+        <div class="section-header">
+          <p class="section-label">&#10022; Compare</p>
+          <h2 id="compare-heading" class="section-title">Package <span class="text-gold">Comparison</span></h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="compare-table" aria-label="Package feature comparison">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Essential<br><span style="font-weight:400;color:var(--gold-primary)">$150+</span></th>
+                <th scope="col" class="col-featured">Complete Individual<br><span style="font-weight:400;color:var(--gold-primary)">$375+</span></th>
+                <th scope="col">Business &amp; Advisory<br><span style="font-weight:400;color:var(--gold-primary)">$750+</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Federal 1040 return</td><td><span class="check" aria-label="Included">&#10022;</span></td><td class="col-featured"><span class="check" aria-label="Included">&#10022;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>State return(s)</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="check" aria-label="Included">&#10022;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>Itemized deductions</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="check" aria-label="Included">&#10022;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>Investment &amp; crypto income</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="check" aria-label="Included">&#10022;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>Advisory consultation session</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="check" aria-label="Included">&#10022;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>Business return (LLC/S-Corp)</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="dash" aria-label="Not included">&#8212;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>Year-round advisory access</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="dash" aria-label="Not included">&#8212;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>Quarterly tax planning</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="dash" aria-label="Not included">&#8212;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>QuickBooks review</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="dash" aria-label="Not included">&#8212;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>Canopy portal access</td><td><span class="check" aria-label="Included">&#10022;</span></td><td class="col-featured"><span class="check" aria-label="Included">&#10022;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+              <tr><td>Priority response</td><td><span class="dash" aria-label="Not included">&#8212;</span></td><td class="col-featured"><span class="check" aria-label="Included">&#10022;</span></td><td><span class="check" aria-label="Included">&#10022;</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="badge" style="margin-bottom:24px">&#10022; Not sure which package?</div>
+      <h2 id="cta-heading">Tell us your situation.<br><span class="text-gold">We&#8217;ll find the right fit.</span></h2>
+      <p>Send us a message describing your tax situation &#8212; we&#8217;ll recommend the right package and answer any questions before you commit.</p>
+      <div class="cta-btns">
+        <button type="button" class="btn-gold" data-contact>&#9993; Send a Message</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">
+          <svg width="20" height="20" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <path d="M19 2C19 2 20.5 10 22 14C26 15.5 34 17 36 19C34 21 26 22.5 22 24C20.5 28 19 36 19 36C19 36 17.5 28 16 24C12 22.5 4 21 2 19C4 17 12 15.5 16 14C17.5 10 19 2 19 2Z" fill="url(#fg4)"/>
+            <defs><linearGradient id="fg4" x1="2" y1="2" x2="36" y2="36"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+          </svg>
+          Sparkle Tax Advisory
+        </div>
+        <p class="footer-desc">Mo K., Tax Expert &#183; 11 years of tax expertise &#183; IRS-authorized preparer &#183; EA representation by licensed Enrolled Agent subcontractor. Powered by ProSeries, QuickBooks &amp; Canopy Tax.</p>
+      </div>
+      <nav class="footer-col" aria-label="Services links"><h4>Services</h4><a href="services.html#prep">Tax Preparation</a><a href="services.html#advisory">Tax Advisory</a><a href="services.html#compliance">Tax Compliance</a><a href="services.html#business">Business Consulting</a></nav>
+      <nav class="footer-col" aria-label="Company links"><h4>Company</h4><a href="about.html">About Mo K.</a><a href="packages.html">Packages</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer-col" aria-label="Legal links"><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="legal/circular-230.html">IRS Circular 230</a></nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&#169; 2026 Sparkle Tax Advisory &#183; Mo K., Tax Expert &#183;
+      <strong>IRS Circular 230 Disclosure:</strong> Tax advice on this site is not intended to be used, and cannot be used, to avoid penalties under the Internal Revenue Code. &#183;
+      EA representation provided by licensed IRS Enrolled Agent subcontractor.</p>
+      <a href="https://www.sitelock.com/verify.php?site=sparkletax.com" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:12px" aria-label="SiteLock security verification">
+        <img src="https://seal.sitelock.com/seal/img/sitelock-badge-sm-shield-w-tm.png" alt="SiteLock" width="79" height="72" loading="lazy">
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/contact.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
