@@ -230,16 +230,62 @@ sparkletax.com/
 --text-muted: rgba(255,255,255,0.4);
 ```
 
-### Responsive breakpoints:
-- Desktop: 1200px max-width content, 56px gutters
-- Tablet (768px): 2-col services, 2-col segments, 2-col packages, hamburger nav
-- Mobile (480px): 1-col all grids, full-width CTAs
+### Responsive & Mobile-First Design
+
+**Approach:** Mobile-first CSS — base styles target mobile, `min-width` media queries layer up to tablet and desktop.
+
+#### Breakpoints:
+| Breakpoint | Width | Layout changes |
+|------------|-------|---------------|
+| Mobile | < 480px | 1-col all grids, 24px gutters, full-width CTAs & buttons, stacked hero btns |
+| Tablet | 480px–768px | 2-col services, 2-col segments, 2-col packages, reduced section padding |
+| Desktop | 768px–1024px | 2-col services, 3-col segments, 3-col packages, standard layout |
+| Wide | ≥ 1200px | 1200px max-width centered, 56px gutters |
+
+#### Navigation (mobile):
+- Desktop: horizontal link bar
+- Mobile (< 768px): hamburger icon (☰) toggles full-screen overlay nav with gold accent links
+- Sticky top nav retained on all breakpoints
+- Sign In button always visible (never hidden behind hamburger)
+
+#### Grid adjustments per breakpoint:
+- **Services** (2×2 desktop → 2×2 tablet → 1-col mobile)
+- **Segments** (3×3 desktop → 2-col tablet → 1-col mobile)
+- **Packages** (3-col desktop → 1-col stacked mobile with featured card first)
+- **Process steps** (4-col desktop → 2×2 tablet → 1-col mobile)
+- **Trust bar** (5-item row desktop → 2-col grid mobile)
+- **Footer** (4-col desktop → 2-col tablet → 1-col mobile)
+
+#### Hero on mobile:
+- H1 font-size: `clamp(32px, 8vw, 80px)`
+- Sparkle animations reduced (fewer particles) for performance
+- `backdrop-filter` graceful degradation: solid fallback background for unsupported browsers
+
+#### Touch & performance:
+- All hover effects have equivalent `:active` states for touch
+- No hover-only content (benefit lists always visible, not hover-revealed)
+- `prefers-reduced-motion` media query disables all keyframe animations
+- Images/SVGs use `loading="lazy"` where applicable
+- CSS animations use `will-change: transform, opacity` only on animated elements
+- `backdrop-filter` with `@supports` guard and solid fallback
+
+#### CSS file additions for responsive:
+```
+css/
+├── base.css        # Reset, variables, typography (mobile-first)
+├── components.css  # Glass cards, buttons, badges, nav, footer
+├── animations.css  # Sparkle, shimmer, float, drift keyframes
+└── responsive.css  # All @media queries in one file
+```
 
 ### Accessibility:
 - WCAG 2.1 AA color contrast minimum
-- `aria-label` on all icon-only elements
-- Keyboard-navigable nav
+- `aria-label` on all icon-only elements (hamburger, close button)
+- `aria-expanded` on hamburger toggle
+- Keyboard-navigable nav (Tab/Enter/Escape for mobile menu)
 - Semantic HTML5 landmarks (`<nav>`, `<main>`, `<section>`, `<footer>`)
+- `<meta name="viewport" content="width=device-width, initial-scale=1.0">` on all pages
+- Touch targets minimum 44×44px (buttons, nav links)
 
 ---
 
