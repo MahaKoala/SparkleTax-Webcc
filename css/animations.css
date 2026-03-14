@@ -1,0 +1,68 @@
+/* css/animations.css — Keyframe animations for sparkle effects */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(251,191,36,0.15), 0 0 60px rgba(139,92,246,0.08); }
+  50%       { box-shadow: 0 0 35px rgba(251,191,36,0.30), 0 0 80px rgba(139,92,246,0.15); }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+  30%  { opacity: 1; transform: scale(1) rotate(45deg); }
+  70%  { opacity: 1; transform: scale(1.1) rotate(90deg); }
+  100% { opacity: 0; transform: scale(0) rotate(180deg); }
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  33%  { transform: translate(12px, -18px) rotate(120deg) scale(1.15); }
+  66%  { transform: translate(-8px, -30px) rotate(240deg) scale(0.9); }
+  100% { transform: translate(0, -48px) rotate(360deg) scale(0); opacity: 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(1.08); }
+}
+
+/* Shimmer sweep (applied via ::after on cards) */
+@keyframes shimmerSweep {
+  0%   { left: -100%; }
+  100% { left: 150%; }
+}
+
+/* Reduce motion: disable all animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sparkle elements */
+.spark {
+  position: absolute; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.spark svg { animation: twinkle var(--dur, 2.5s) ease-in-out var(--delay, 0s) infinite; }
+
+.spark-dot {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  animation: drift var(--dur, 4s) ease-in var(--delay, 0s) infinite;
+}
+
+.glow-orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  animation: pulseGlow var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+  filter: blur(var(--blur, 40px));
+}

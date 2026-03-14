@@ -1,0 +1,154 @@
+/* css/components.css — Nav, buttons, cards, trust bar, footer, hero */
+
+/* ── BUTTONS ── */
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold-grad);
+  color: #0f0c29; padding: 14px 32px; border-radius: var(--radius-md);
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  border: none; text-decoration: none;
+  box-shadow: 0 0 32px rgba(251,191,36,0.4), 0 4px 20px rgba(0,0,0,0.3);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.btn-gold:hover { box-shadow: 0 0 48px rgba(251,191,36,0.55); transform: translateY(-1px); }
+.btn-gold:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: var(--glass-blur);
+  color: var(--text-primary); padding: 14px 32px; border-radius: var(--radius-md);
+  font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.09); }
+
+/* ── BADGE ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.3);
+  border-radius: 24px; padding: 7px 18px;
+  color: var(--gold-primary); font-size: 12px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  backdrop-filter: var(--glass-blur);
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+/* ── GLASS CARD ── */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-card { background: rgba(15, 12, 41, 0.85); }
+}
+
+/* ── NAVIGATION ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--gutter); height: 72px;
+  background: rgba(8, 6, 23, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.nav::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251,191,36,0.4), rgba(139,92,246,0.4), transparent);
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo-text { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary); font-size: 14px; text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--gold-primary); }
+.nav-signin { white-space: nowrap; }
+
+/* Hamburger (mobile only — hidden on desktop) */
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 8px;
+  min-width: 44px; min-height: 44px; align-items: center; justify-content: center;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text-primary); border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav-hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile overlay nav */
+.nav-overlay {
+  display: none; position: fixed; inset: 0; z-index: 99;
+  background: rgba(8,6,23,0.97); backdrop-filter: blur(20px);
+  flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+}
+.nav-overlay.open { display: flex; }
+.nav-overlay a {
+  color: var(--text-primary); font-size: 24px; font-weight: 700;
+  text-decoration: none; letter-spacing: 1px;
+  transition: color 0.2s;
+}
+.nav-overlay a:hover { color: var(--gold-primary); }
+.nav-overlay .btn-gold { font-size: 16px; margin-top: 16px; }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  display: flex; justify-content: center; align-items: center;
+  flex-wrap: wrap;
+  background: rgba(255,255,255,0.03);
+  border-top: 1px solid rgba(251,191,36,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.trust-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 20px 40px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  color: var(--text-secondary); font-size: 13px;
+}
+.trust-item:last-child { border-right: none; }
+.trust-icon { font-size: 18px; filter: drop-shadow(0 0 6px rgba(251,191,36,0.6)); }
+.trust-label { font-weight: 600; color: rgba(255,255,255,0.8); display: block; }
+.trust-sub { font-size: 11px; color: var(--text-muted); display: block; }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: rgba(0,0,0,0.2);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-grid {
+  max-width: var(--max-width); margin: 0 auto;
+  padding: 72px var(--gutter) 40px;
+  display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 48px;
+}
+.footer-brand-name {
+  font-size: 17px; font-weight: 800; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.footer-desc { color: var(--text-muted); font-size: 13px; line-height: 1.8; }
+.footer-col h4 {
+  color: var(--text-secondary); font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+}
+.footer-col a {
+  display: block; color: var(--text-muted); font-size: 13px;
+  margin-bottom: 10px; text-decoration: none; transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold-primary); }
+.footer-bottom {
+  max-width: var(--max-width); margin: 0 auto;
+  padding: 20px var(--gutter) 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.22); font-size: 11px;
+  line-height: 1.8; text-align: center;
+}
+.footer-bottom strong { color: rgba(255,255,255,0.35); }

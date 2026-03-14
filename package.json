@@ -1,0 +1,12 @@
+{
+  "name": "sparkletax-website",
+  "version": "1.0.0",
+  "description": "Sparkle Tax Advisory website",
+  "scripts": {
+    "validate": "html-validate '*.html' 'legal/*.html'",
+    "validate:file": "html-validate"
+  },
+  "devDependencies": {
+    "html-validate": "^9.0.0"
+  }
+}

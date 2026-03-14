@@ -1,0 +1,75 @@
+/* css/responsive.css — Mobile-first responsive overrides */
+
+/* ── TABLET: 480px–768px ── */
+@media (max-width: 768px) {
+  :root {
+    --section-pad: 64px 32px;
+    --gutter: 32px;
+  }
+
+  /* Nav */
+  .nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+
+  /* Trust bar */
+  .trust-bar { justify-content: flex-start; }
+  .trust-item { padding: 14px 20px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); width: 50%; }
+
+  /* Grids → 2-col */
+  .services-grid   { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .segments-grid   { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .packages-grid   { grid-template-columns: 1fr; gap: 20px; }
+  .process-grid    { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .process-grid::before { display: none; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-col:first-child { grid-column: 1 / -1; }
+}
+
+/* ── MOBILE: < 480px ── */
+@media (max-width: 480px) {
+  :root {
+    --section-pad: 48px 20px;
+    --gutter: 20px;
+  }
+
+  /* Nav */
+  .nav { padding: 0 16px; height: 60px; }
+
+  /* Hero */
+  .hero { padding: 64px 20px 48px; min-height: 85vh; }
+  .hero-btns { flex-direction: column; align-items: stretch; }
+  .btn-gold, .btn-ghost { width: 100%; justify-content: center; }
+  /* Reduce sparkle count: hide smaller sparkles on mobile */
+  .spark-sm { display: none; }
+
+  /* Trust bar → 1-col */
+  .trust-item { width: 100%; }
+
+  /* Grids → 1-col */
+  .services-grid   { grid-template-columns: 1fr; }
+  .segments-grid   { grid-template-columns: 1fr; }
+  .packages-grid   { grid-template-columns: 1fr; }
+  .process-grid    { grid-template-columns: 1fr; }
+
+  /* Packages: featured first on mobile via order */
+  .pkg.featured { order: -1; }
+
+  /* CTA section */
+  .cta-btns { flex-direction: column; align-items: stretch; }
+
+  /* Footer → 1-col */
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-col:first-child { grid-column: auto; }
+}
+
+/* ── WIDE: ≥ 1200px ── */
+@media (min-width: 1200px) {
+  :root { --gutter: 56px; }
+}
+
+/* ── Touch targets (applies to all sizes) ── */
+button, a, [role="button"] { min-height: 44px; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; }
