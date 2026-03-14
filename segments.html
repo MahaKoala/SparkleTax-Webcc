@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sparkle Tax Advisory serves college students, digital creators, small businesses, investors, military, families, seniors, and self-employed individuals.">
+  <title>Who We Serve | Sparkle Tax Advisory</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .page-hero { padding:80px var(--gutter) 64px;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(139,92,246,0.15) 0%,transparent 60%);border-bottom:1px solid rgba(255,255,255,0.06); }
+    .page-hero .badge { margin-bottom:20px; }
+    .page-hero h1 { font-size:clamp(32px,5vw,56px);margin-bottom:14px; }
+    .page-hero p { color:var(--text-secondary);font-size:17px;max-width:560px;margin:0 auto; }
+    .segments-full { display:grid;grid-template-columns:repeat(3,1fr);gap:28px; }
+    .seg-card { padding:36px 28px;transition:border-color 0.25s,transform 0.2s,box-shadow 0.25s;position:relative;overflow:hidden; }
+    .seg-card:hover { border-color:rgba(251,191,36,0.4);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.35),0 0 24px rgba(251,191,36,0.08); }
+    .seg-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#7c3aed,#fbbf24,#ec4899,#7c3aed);opacity:0;transition:opacity 0.25s; }
+    .seg-card:hover::before { opacity:1; }
+    .seg-icon-lg { font-size:40px;margin-bottom:18px;display:block; }
+    .seg-card h2 { font-size:clamp(18px,2.5vw,22px);font-weight:800;margin-bottom:12px; }
+    .seg-card .seg-intro { color:var(--text-secondary);font-size:14px;line-height:1.75;margin-bottom:18px; }
+    .seg-topics { list-style:none;margin-bottom:20px; }
+    .seg-topics li { color:var(--text-secondary);font-size:13px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:8px; }
+    .seg-topics li::before { content:"✦";color:var(--gold-primary);font-size:10px;flex-shrink:0; }
+    .seg-tags { display:flex;flex-wrap:wrap;gap:6px;margin-top:16px; }
+    .seg-tag { background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);color:var(--text-secondary);font-size:10px;padding:3px 10px;border-radius:20px; }
+    @media (max-width:768px) { .segments-full { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .segments-full { grid-template-columns:1fr; } }
+    .cta-section { text-align:center;padding:80px 56px;position:relative;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(251,191,36,0.03) 50%,transparent);border-top:1px solid rgba(251,191,36,0.1);border-bottom:1px solid rgba(251,191,36,0.1); }
+    .cta-glow { position:absolute;width:400px;height:400px;background:rgba(251,191,36,0.06);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);filter:blur(80px); }
+    .cta-section h2,.cta-section p,.cta-btns { position:relative;z-index:1; }
+    .cta-section p { color:var(--text-secondary);font-size:17px;margin:16px auto 36px;max-width:520px; }
+    .cta-btns { display:flex;gap:16px;justify-content:center;flex-wrap:wrap; }
+    .btn-ghost-gold { display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.3);color:var(--gold-primary);padding:13px 28px;border-radius:var(--radius-md);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:background 0.2s; }
+    .btn-ghost-gold:hover { background:rgba(251,191,36,0.14); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Sparkle Tax Advisory home">
+      <svg width="36" height="36" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false">
+        <path d="M19 2C19 2 20.5 10 22 14C26 15.5 34 17 36 19C34 21 26 22.5 22 24C20.5 28 19 36 19 36C19 36 17.5 28 16 24C12 22.5 4 21 2 19C4 17 12 15.5 16 14C17.5 10 19 2 19 2Z" fill="url(#ng3)"/>
+        <path d="M19 9C19 9 19.7 13.5 20.4 15.6C22.5 16.3 27 17.2 29 19C27 20.8 22.5 21.7 20.4 22.4C19.7 24.5 19 29 19 29C19 29 18.3 24.5 17.6 22.4C15.5 21.7 11 20.8 9 19C11 17.2 15.5 16.3 17.6 15.6C18.3 13.5 19 9 19 9Z" fill="rgba(255,255,255,0.28)"/>
+        <defs><linearGradient id="ng3" x1="2" y1="2" x2="36" y2="36"><stop offset="0%" stop-color="#fbbf24"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+      </svg>
+      <span class="nav-logo-text"><span class="text-gold">Sparkle</span> Tax Advisory</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="segments.html" aria-current="page">Segments</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="https://sparkletax.clientportal.com" class="btn-gold nav-signin" target="_blank" rel="noopener noreferrer">Sign In &#8594;</a>
+    <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-overlay">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div id="nav-overlay" class="nav-overlay" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <button type="button" class="nav-overlay-close" id="nav-overlay-close" aria-label="Close navigation menu">&#215;</button>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="segments.html">Segments</a>
+    <a href="packages.html">Packages</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://sparkletax.clientportal.com" class="btn-gold" target="_blank" rel="noopener noreferrer">Sign In &#8594;</a>
+  </div>
+
+  <main id="main">
+    <section class="page-hero" aria-label="Segments hero">
+      <div class="badge">&#10022; Who We Serve</div>
+      <h1>Tax Help for <span class="text-gold">Every Life Stage</span></h1>
+      <p>From first-time filers to seasoned business owners &#8212; we specialize in the tax situations that matter most to you.</p>
+    </section>
+
+    <section class="section" aria-labelledby="segments-heading">
+      <h2 id="segments-heading" class="sr-only">Client Segments</h2>
+      <div class="segments-full">
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#127891;</span>
+          <h2>College Students</h2>
+          <p class="seg-intro">Filing taxes for the first time doesn&#8217;t have to be intimidating. We guide students through every step &#8212; from 1098-T education forms to scholarship income and student loan interest deductions.</p>
+          <ul class="seg-topics" aria-label="College student tax topics">
+            <li>American Opportunity &amp; Lifetime Learning credits</li>
+            <li>1098-T tuition form reporting</li>
+            <li>Scholarship &amp; fellowship income rules</li>
+            <li>Student loan interest deduction</li>
+            <li>First-time filer walkthrough</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">Education Credits</span><span class="seg-tag">1098-T</span><span class="seg-tag">First-Time Filer</span><span class="seg-tag">Student Loans</span></div>
+        </div>
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#128187;</span>
+          <h2>Digital Creators</h2>
+          <p class="seg-intro">YouTube, TikTok, OnlyFans, Twitch, Substack &#8212; creator income is taxable and complex. We handle Schedule C, self-employment tax, equipment deductions, and home office write-offs so you keep more of what you earn.</p>
+          <ul class="seg-topics" aria-label="Digital creator tax topics">
+            <li>Schedule C self-employment income reporting</li>
+            <li>Home office deduction (simplified &amp; regular method)</li>
+            <li>Equipment, software &amp; subscription deductions</li>
+            <li>Quarterly estimated tax payments</li>
+            <li>Platform 1099-NEC &amp; 1099-K reporting</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">Schedule C</span><span class="seg-tag">Self-Employment</span><span class="seg-tag">Home Office</span><span class="seg-tag">1099-NEC</span></div>
+        </div>
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#127970;</span>
+          <h2>Small Business</h2>
+          <p class="seg-intro">Running an LLC, S-Corp, or partnership means more complexity &#8212; and more opportunity to reduce your tax burden. We handle business returns, entity planning, and year-round strategy to keep your business tax-efficient.</p>
+          <ul class="seg-topics" aria-label="Small business tax topics">
+            <li>LLC, S-Corp &amp; partnership return preparation</li>
+            <li>Entity structure analysis &amp; election advice</li>
+            <li>Payroll tax compliance &amp; strategy</li>
+            <li>Quarterly planning &amp; estimated payments</li>
+            <li>Year-end tax minimization strategies</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">Business Returns</span><span class="seg-tag">Payroll Tax</span><span class="seg-tag">Entity Planning</span><span class="seg-tag">1120S</span></div>
+        </div>
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#127968;</span>
+          <h2>Rental Property Owners</h2>
+          <p class="seg-intro">Real estate investment creates unique tax opportunities &#8212; and reporting requirements. From depreciation schedules to 1031 exchanges, we ensure you capture every available advantage while staying compliant.</p>
+          <ul class="seg-topics" aria-label="Rental property tax topics">
+            <li>Schedule E passive rental income reporting</li>
+            <li>Depreciation &amp; cost segregation</li>
+            <li>Passive activity loss rules &amp; grouping</li>
+            <li>1031 like-kind exchange planning</li>
+            <li>Short-term rental (Airbnb/VRBO) tax treatment</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">Schedule E</span><span class="seg-tag">Depreciation</span><span class="seg-tag">1031 Exchange</span><span class="seg-tag">Passive Income</span></div>
+        </div>
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#128200;</span>
+          <h2>Investors</h2>
+          <p class="seg-intro">Stocks, ETFs, crypto, options, dividends &#8212; investment income is heavily nuanced. We navigate short-term vs. long-term capital gains, wash sale rules, cryptocurrency reporting, and tax-loss harvesting to minimize your annual tax bill.</p>
+          <ul class="seg-topics" aria-label="Investor tax topics">
+            <li>Short-term &amp; long-term capital gains reporting</li>
+            <li>Cryptocurrency &amp; digital asset reporting</li>
+            <li>Tax-loss harvesting strategy</li>
+            <li>Wash sale rule compliance</li>
+            <li>Dividend &amp; interest income optimization</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">Capital Gains</span><span class="seg-tag">Crypto</span><span class="seg-tag">Tax-Loss Harvest</span><span class="seg-tag">1099-B</span></div>
+        </div>
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#129398;</span>
+          <h2>Military Personnel</h2>
+          <p class="seg-intro">Active duty service members and veterans face unique tax situations &#8212; from combat pay exclusions to PCS move deductions and multi-state filing. We understand the military tax landscape and ensure you get every benefit you&#8217;ve earned.</p>
+          <ul class="seg-topics" aria-label="Military tax topics">
+            <li>Combat pay exclusion (tax-free combat zone pay)</li>
+            <li>PCS permanent change of station deductions</li>
+            <li>Multi-state filing for active duty members</li>
+            <li>Veterans disability &amp; pension income treatment</li>
+            <li>Military Savings Deposit Program (SDP) income</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">Combat Pay</span><span class="seg-tag">PCS Deductions</span><span class="seg-tag">Veterans</span><span class="seg-tag">Multi-State</span></div>
+        </div>
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#128106;</span>
+          <h2>Families</h2>
+          <p class="seg-intro">Growing families have access to some of the most valuable tax credits available. We optimize every family tax situation &#8212; child credits, dependent care, education savings, and household financial planning to keep more money where it belongs.</p>
+          <ul class="seg-topics" aria-label="Family tax topics">
+            <li>Child Tax Credit &amp; Additional Child Tax Credit</li>
+            <li>Dependent Care FSA (DCFSA) reporting</li>
+            <li>529 education savings plan contributions</li>
+            <li>Earned Income Tax Credit (EITC)</li>
+            <li>Adoption credit &amp; foster care income</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">Child Tax Credit</span><span class="seg-tag">DCFSA</span><span class="seg-tag">529 Plans</span><span class="seg-tag">EITC</span></div>
+        </div>
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#128116;</span>
+          <h2>Senior Citizens</h2>
+          <p class="seg-intro">Retirement brings new tax complexity &#8212; RMDs, Social Security income taxation, Medicare premiums, and pension distributions all affect your tax picture. We navigate retirement income planning with a focus on minimizing taxes in your golden years.</p>
+          <ul class="seg-topics" aria-label="Senior citizen tax topics">
+            <li>Required Minimum Distribution (RMD) planning</li>
+            <li>Social Security income taxation thresholds</li>
+            <li>Pension &amp; annuity income reporting</li>
+            <li>Medicare IRMAA premium surcharge planning</li>
+            <li>Qualified Charitable Distribution (QCD) strategy</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">RMDs</span><span class="seg-tag">Social Security</span><span class="seg-tag">Retirement Income</span><span class="seg-tag">Medicare</span></div>
+        </div>
+
+        <div class="seg-card glass-card">
+          <span class="seg-icon-lg" aria-hidden="true">&#129489;&#8205;&#128187;</span>
+          <h2>Self-Employed</h2>
+          <p class="seg-intro">Freelancers, contractors, consultants, and gig workers &#8212; self-employment means wearing every hat, including the tax hat. We handle quarterly estimates, retirement contributions, health insurance deductions, and more so you can focus on your work.</p>
+          <ul class="seg-topics" aria-label="Self-employed tax topics">
+            <li>Quarterly estimated tax calculation &amp; filing</li>
+            <li>SEP-IRA &amp; Solo 401(k) contribution strategy</li>
+            <li>Self-employed health insurance deduction</li>
+            <li>Home office &amp; vehicle expense deductions</li>
+            <li>Gig economy platform income aggregation</li>
+          </ul>
+          <div class="seg-tags"><span class="seg-tag">Quarterly Taxes</span><span class="seg-tag">SEP-IRA</span><span class="seg-tag">Gig Economy</span><span class="seg-tag">Schedule C</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="badge" style="margin-bottom:24px">&#10022; Find your fit</div>
+      <h2 id="cta-heading">Your situation is unique.<br><span class="text-gold">Your tax strategy should be too.</span></h2>
+      <p>Tell us about your tax situation &#8212; we&#8217;ll recommend the right service package and get you started fast.</p>
+      <div class="cta-btns">
+        <button type="button" class="btn-gold" data-contact>&#9993; Send a Message</button>
+        <a href="packages.html" class="btn-ghost-gold">View Packages &#8594;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">
+          <svg width="20" height="20" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <path d="M19 2C19 2 20.5 10 22 14C26 15.5 34 17 36 19C34 21 26 22.5 22 24C20.5 28 19 36 19 36C19 36 17.5 28 16 24C12 22.5 4 21 2 19C4 17 12 15.5 16 14C17.5 10 19 2 19 2Z" fill="url(#fg3)"/>
+            <defs><linearGradient id="fg3" x1="2" y1="2" x2="36" y2="36"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+          </svg>
+          Sparkle Tax Advisory
+        </div>
+        <p class="footer-desc">Mo K., Tax Expert &#183; 11 years of tax expertise &#183; IRS-authorized preparer &#183; EA representation by licensed Enrolled Agent subcontractor. Powered by ProSeries, QuickBooks &amp; Canopy Tax.</p>
+      </div>
+      <nav class="footer-col" aria-label="Services links"><h4>Services</h4><a href="services.html#prep">Tax Preparation</a><a href="services.html#advisory">Tax Advisory</a><a href="services.html#compliance">Tax Compliance</a><a href="services.html#business">Business Consulting</a></nav>
+      <nav class="footer-col" aria-label="Company links"><h4>Company</h4><a href="about.html">About Mo K.</a><a href="packages.html">Packages</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer-col" aria-label="Legal links"><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="legal/circular-230.html">IRS Circular 230</a></nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&#169; 2026 Sparkle Tax Advisory &#183; Mo K., Tax Expert &#183;
+      <strong>IRS Circular 230 Disclosure:</strong> Tax advice on this site is not intended to be used, and cannot be used, to avoid penalties under the Internal Revenue Code. &#183;
+      EA representation provided by licensed IRS Enrolled Agent subcontractor.</p>
+      <a href="https://www.sitelock.com/verify.php?site=sparkletax.com" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:12px" aria-label="SiteLock security verification">
+        <img src="https://seal.sitelock.com/seal/img/sitelock-badge-sm-shield-w-tm.png" alt="SiteLock" width="79" height="72" loading="lazy">
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/contact.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
