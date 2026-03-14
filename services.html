@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Full-spectrum tax services from Sparkle Tax Advisory — preparation, advisory, compliance, and business consulting. IRS-authorized, EA-backed.">
+  <title>Our Tax Services | Sparkle Tax Advisory</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .page-hero {
+      padding: 80px var(--gutter) 64px; text-align: center;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(139,92,246,0.15) 0%, transparent 60%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .page-hero .badge { margin-bottom: 20px; }
+    .page-hero h1 { font-size: clamp(32px,5vw,56px); margin-bottom: 14px; }
+    .page-hero p { color: var(--text-secondary); font-size: 17px; max-width: 560px; margin: 0 auto; }
+    .services-detail { display: grid; gap: 40px; }
+    .svc-detail-card { padding: 40px; }
+    .svc-detail-card .svc-icon-wrap { width:60px;height:60px;font-size:28px;border-radius:16px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 0 20px rgba(251,191,36,0.1); }
+    .svc-detail-card h2 { font-size:clamp(22px,3vw,30px);margin-bottom:14px; }
+    .svc-detail-card .svc-desc { color:var(--text-secondary);font-size:15px;line-height:1.8;margin-bottom:20px; }
+    .svc-benefits { list-style: none; }
+    .svc-benefits li { color:var(--text-secondary);font-size:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:10px; }
+    .svc-benefits li::before { content:"✦";color:var(--gold-primary);font-size:10px;flex-shrink:0; }
+    .svc-profile { background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.15);border-radius:var(--radius-md);padding:16px 20px;margin-top:20px; }
+    .svc-profile h4 { color:var(--gold-primary);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px; }
+    .svc-profile p { color:var(--text-secondary);font-size:13px;line-height:1.7; }
+    .cta-section { text-align:center;padding:80px 56px;position:relative;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(251,191,36,0.03) 50%,transparent);border-top:1px solid rgba(251,191,36,0.1);border-bottom:1px solid rgba(251,191,36,0.1); }
+    .cta-glow { position:absolute;width:400px;height:400px;background:rgba(251,191,36,0.06);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);filter:blur(80px); }
+    .cta-section h2,.cta-section p,.cta-btns { position:relative;z-index:1; }
+    .cta-section p { color:var(--text-secondary);font-size:17px;margin:16px auto 36px;max-width:520px; }
+    .cta-btns { display:flex;gap:16px;justify-content:center;flex-wrap:wrap; }
+    .btn-ghost-gold { display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.3);color:var(--gold-primary);padding:13px 28px;border-radius:var(--radius-md);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:background 0.2s; }
+    .btn-ghost-gold:hover { background:rgba(251,191,36,0.14); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Sparkle Tax Advisory home">
+      <svg width="36" height="36" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false">
+        <path d="M19 2C19 2 20.5 10 22 14C26 15.5 34 17 36 19C34 21 26 22.5 22 24C20.5 28 19 36 19 36C19 36 17.5 28 16 24C12 22.5 4 21 2 19C4 17 12 15.5 16 14C17.5 10 19 2 19 2Z" fill="url(#ng2)"/>
+        <path d="M19 9C19 9 19.7 13.5 20.4 15.6C22.5 16.3 27 17.2 29 19C27 20.8 22.5 21.7 20.4 22.4C19.7 24.5 19 29 19 29C19 29 18.3 24.5 17.6 22.4C15.5 21.7 11 20.8 9 19C11 17.2 15.5 16.3 17.6 15.6C18.3 13.5 19 9 19 9Z" fill="rgba(255,255,255,0.28)"/>
+        <defs><linearGradient id="ng2" x1="2" y1="2" x2="36" y2="36"><stop offset="0%" stop-color="#fbbf24"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+      </svg>
+      <span class="nav-logo-text"><span class="text-gold">Sparkle</span> Tax Advisory</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" aria-current="page">Services</a></li>
+      <li><a href="segments.html">Segments</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="https://sparkletax.clientportal.com" class="btn-gold nav-signin" target="_blank" rel="noopener noreferrer">Sign In &#8594;</a>
+    <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-overlay">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div id="nav-overlay" class="nav-overlay" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <button type="button" class="nav-overlay-close" id="nav-overlay-close" aria-label="Close navigation menu">&#215;</button>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="segments.html">Segments</a>
+    <a href="packages.html">Packages</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://sparkletax.clientportal.com" class="btn-gold" target="_blank" rel="noopener noreferrer">Sign In &#8594;</a>
+  </div>
+
+  <main id="main">
+    <section class="page-hero" aria-label="Services hero">
+      <div class="badge">&#10022; What We Do</div>
+      <h1>Full-Spectrum <span class="text-gold">Tax Services</span></h1>
+      <p>From simple returns to complex business strategy &#8212; every service is built around your specific situation.</p>
+    </section>
+
+    <section class="section" aria-labelledby="services-detail-heading">
+      <h2 id="services-detail-heading" class="sr-only">Service Details</h2>
+      <div class="services-detail">
+
+        <div id="prep" class="svc-detail-card glass-card">
+          <div class="svc-icon-wrap" aria-hidden="true">&#128203;</div>
+          <h2>Tax Preparation</h2>
+          <p class="svc-desc">We prepare accurate, IRS-compliant federal and state tax returns using ProSeries professional software &#8212; the same platform used by top CPA firms nationwide. Every return is reviewed for accuracy and maximum deductions before e-filing directly with the IRS. Whether you have one W-2 or a complex portfolio of income sources, we handle it with precision.</p>
+          <ul class="svc-benefits" aria-label="Tax preparation inclusions">
+            <li>Federal 1040 &amp; multi-state returns</li>
+            <li>W-2, 1099-NEC, 1099-DIV, 1099-B, K-1</li>
+            <li>Schedule C, D, E, and SE</li>
+            <li>Investment, dividend &amp; crypto income reporting</li>
+            <li>Education credits (American Opportunity, Lifetime Learning)</li>
+            <li>Child &amp; dependent care credits</li>
+            <li>Secure e-file direct to IRS and state agencies</li>
+            <li>Canopy client portal for secure document exchange</li>
+          </ul>
+          <div class="svc-profile">
+            <h4>Best for</h4>
+            <p>Individuals, families, students, gig workers, digital creators, military personnel, and anyone who needs a professionally prepared return &#8212; including first-time filers.</p>
+          </div>
+          <div style="margin-top:24px"><button type="button" class="btn-gold" data-contact data-contact-subject="Tax Preparation Inquiry &#8212; Sparkle Tax Advisory">Get Started &#8594;</button></div>
+        </div>
+
+        <div id="advisory" class="svc-detail-card glass-card">
+          <div class="svc-icon-wrap" aria-hidden="true">&#129517;</div>
+          <h2>Tax Advisory</h2>
+          <p class="svc-desc">Year-round strategic tax planning designed to minimize your liability and maximize your financial position. We don&#8217;t just file your taxes &#8212; we help you make smarter decisions throughout the year so you&#8217;re never caught off guard at filing time. Our advisory approach is proactive, not reactive.</p>
+          <ul class="svc-benefits" aria-label="Tax advisory inclusions">
+            <li>Year-round tax planning sessions</li>
+            <li>Estimated quarterly tax calculation &amp; guidance</li>
+            <li>Tax-loss harvesting strategy for investors</li>
+            <li>Retirement contribution optimization (IRA, SEP-IRA, 401k)</li>
+            <li>Self-employment tax reduction strategies</li>
+            <li>Life event planning (marriage, divorce, home purchase, inheritance)</li>
+            <li>Business entity structure analysis</li>
+          </ul>
+          <div class="svc-profile">
+            <h4>Best for</h4>
+            <p>Self-employed individuals, investors, small business owners, digital creators, and anyone with complex financial situations who wants proactive &#8212; not reactive &#8212; tax strategy.</p>
+          </div>
+          <div style="margin-top:24px"><button type="button" class="btn-gold" data-contact data-contact-subject="Tax Advisory Inquiry &#8212; Sparkle Tax Advisory">Get Started &#8594;</button></div>
+        </div>
+
+        <div id="compliance" class="svc-detail-card glass-card">
+          <div class="svc-icon-wrap" aria-hidden="true">&#9989;</div>
+          <h2>Tax Compliance</h2>
+          <p class="svc-desc">Staying current with tax law isn&#8217;t optional &#8212; and when issues arise with the IRS, the right representation matters. Our compliance services cover everything from routine annual filing to resolving IRS notices, back taxes, and penalty disputes. EA-backed representation means you have a licensed professional in your corner.</p>
+          <ul class="svc-benefits" aria-label="Tax compliance inclusions">
+            <li>IRS notice review, response &amp; resolution</li>
+            <li>Back tax filing (multiple prior years)</li>
+            <li>IRS Fresh Start &amp; amnesty program navigation</li>
+            <li>Penalty abatement requests</li>
+            <li>EA-backed IRS representation for audits &amp; appeals</li>
+            <li>Payment plan (installment agreement) assistance</li>
+            <li>Ongoing regulatory change monitoring</li>
+          </ul>
+          <div class="svc-profile">
+            <h4>Best for</h4>
+            <p>Anyone who has received an IRS notice, has unfiled returns, owes back taxes, faces an audit, or wants peace of mind that their filing is fully compliant.</p>
+          </div>
+          <div style="margin-top:24px"><button type="button" class="btn-gold" data-contact data-contact-subject="Tax Compliance Inquiry &#8212; Sparkle Tax Advisory">Get Started &#8594;</button></div>
+        </div>
+
+        <div id="business" class="svc-detail-card glass-card">
+          <div class="svc-icon-wrap" aria-hidden="true">&#128188;</div>
+          <h2>Business Consulting</h2>
+          <p class="svc-desc">From choosing the right entity structure to quarterly planning and year-end strategy, we provide tax-smart business guidance for entrepreneurs and growing companies. We work alongside your operations using QuickBooks to keep bookkeeping clean and ensure your business is positioned to minimize tax liability at every stage.</p>
+          <ul class="svc-benefits" aria-label="Business consulting inclusions">
+            <li>Business entity selection (LLC, S-Corp, C-Corp, Sole Prop)</li>
+            <li>Business return preparation (1120S, 1065, Schedule C)</li>
+            <li>QuickBooks bookkeeping review &amp; cleanup</li>
+            <li>Payroll tax obligations &amp; self-employment strategy</li>
+            <li>Quarterly tax planning &amp; estimated payments</li>
+            <li>Year-end tax minimization strategies</li>
+            <li>Business startup tax considerations</li>
+          </ul>
+          <div class="svc-profile">
+            <h4>Best for</h4>
+            <p>Small business owners, LLCs, S-Corps, sole proprietors, freelancers transitioning to a business entity, and entrepreneurs who want their business structured for maximum tax efficiency.</p>
+          </div>
+          <div style="margin-top:24px"><button type="button" class="btn-gold" data-contact data-contact-subject="Business Consulting Inquiry &#8212; Sparkle Tax Advisory">Get Started &#8594;</button></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="badge" style="margin-bottom:24px">&#10022; Ready to get started?</div>
+      <h2 id="cta-heading">Expert tax help, <span class="text-gold">built for you.</span></h2>
+      <p>Tell us about your situation &#8212; we&#8217;ll match you to the right service and get you started within 24 hours.</p>
+      <div class="cta-btns">
+        <button type="button" class="btn-gold" data-contact>&#9993; Send a Message</button>
+        <a href="packages.html" class="btn-ghost-gold">View Packages &#8594;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">
+          <svg width="20" height="20" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <path d="M19 2C19 2 20.5 10 22 14C26 15.5 34 17 36 19C34 21 26 22.5 22 24C20.5 28 19 36 19 36C19 36 17.5 28 16 24C12 22.5 4 21 2 19C4 17 12 15.5 16 14C17.5 10 19 2 19 2Z" fill="url(#fg2)"/>
+            <defs><linearGradient id="fg2" x1="2" y1="2" x2="36" y2="36"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+          </svg>
+          Sparkle Tax Advisory
+        </div>
+        <p class="footer-desc">Mo K., Tax Expert &#183; 11 years of tax expertise &#183; IRS-authorized preparer &#183; EA representation by licensed Enrolled Agent subcontractor. Powered by ProSeries, QuickBooks &amp; Canopy Tax.</p>
+      </div>
+      <nav class="footer-col" aria-label="Services links"><h4>Services</h4><a href="services.html#prep">Tax Preparation</a><a href="services.html#advisory">Tax Advisory</a><a href="services.html#compliance">Tax Compliance</a><a href="services.html#business">Business Consulting</a></nav>
+      <nav class="footer-col" aria-label="Company links"><h4>Company</h4><a href="about.html">About Mo K.</a><a href="packages.html">Packages</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer-col" aria-label="Legal links"><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="legal/circular-230.html">IRS Circular 230</a></nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&#169; 2026 Sparkle Tax Advisory &#183; Mo K., Tax Expert &#183;
+      <strong>IRS Circular 230 Disclosure:</strong> Tax advice on this site is not intended to be used, and cannot be used, to avoid penalties under the Internal Revenue Code. &#183;
+      EA representation provided by licensed IRS Enrolled Agent subcontractor.</p>
+      <a href="https://www.sitelock.com/verify.php?site=sparkletax.com" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:12px" aria-label="SiteLock security verification">
+        <img src="https://seal.sitelock.com/seal/img/sitelock-badge-sm-shield-w-tm.png" alt="SiteLock" width="79" height="72" loading="lazy">
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/contact.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
