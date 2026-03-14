@@ -61,7 +61,8 @@ Reuse existing 4-pointed sparkle star from sparkletax.com, re-rendered as inline
 | About | `/about` | Mo K. bio, credentials, firm story |
 | FAQ | `/faq` | Common questions, IRS compliance answers |
 | Contact | `/contact` | Contact form (mailto, anti-bot) |
-| Privacy/Terms | `/privacy`, `/terms` | Existing legal pages (preserve) |
+| Privacy/Terms | `/privacy`, `/terms` | Existing legal pages (preserve, restyled) |
+| IRS Circular 230 | `/legal/circular-230` | IRS Circular 230 disclosure page (linked from footer) |
 
 **External link preserved:** Sign In → `https://sparkletax.clientportal.com`
 
@@ -79,13 +80,13 @@ Sticky top nav: Logo | Home · Services · Segments · Packages · About · FAQ 
 5. **How It Works** — 4-step horizontal process with floating numbered circles
 6. **Packages Preview** — 3-column pricing cards (featured: Complete Individual)
 7. **CTA Section** — "Let's make yours sparkle." + contact button
-8. **Footer** — Brand · Services · Company · Legal columns + Circular 230 disclosure
+8. **Footer** — Brand · Services · Company · Legal columns (links to `/privacy`, `/terms`, `/legal/circular-230`) + Circular 230 disclosure text
 
 ---
 
 ## 5. Contact / Anti-Bot Strategy
 
-All CTAs open the native email client via a JS-assembled mailto link. The email address is never rendered in plain HTML — it is concatenated at runtime:
+All CTA buttons across the site call `openContact()` which assembles the mailto link in JS. The `/contact` page itself displays a simple card with a "Send a Message" button (no HTML form element — just the button calling `openContact()`), a brief note about expected response time, and the Canopy portal Sign In link for existing clients. The email address is never rendered in plain HTML — it is concatenated at runtime:
 
 ```js
 function openContact() {
@@ -147,7 +148,17 @@ All pricing displayed as "Starting from — complexity may vary."
 
 ## 9. About Page
 
-**Mo K., Tax Expert**
+**Layout:** Single-column centered content with glass card panels on Aurora Dark background.
+
+**Sections:**
+1. **Hero strip** — name "Mo K., Tax Expert" with gold headline, 11-years badge
+2. **Bio card** — 2–3 paragraph personal story: background, mission, who Mo serves and why
+3. **Credentials grid** — 3-column glass cards: IRS-Authorized Preparer · EA-Backed Compliance · 11 Years Experience
+4. **Tools bar** — ProSeries · Canopy Tax · QuickBooks logos/badges
+5. **EA disclosure card** — clearly states EA representation is provided by a licensed IRS Enrolled Agent subcontractor (IRS compliance requirement)
+6. **CTA** — "Ready to work together?" → `openContact()` button
+
+**Key facts:**
 - 11 years of tax preparation and advisory experience
 - IRS-authorized tax preparer (PTIN holder)
 - EA representation via licensed IRS Enrolled Agent subcontractor
