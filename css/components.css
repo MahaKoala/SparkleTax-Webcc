@@ -152,3 +152,14 @@
   line-height: 1.8; text-align: center;
 }
 .footer-bottom strong { color: rgba(255,255,255,0.35); }
+
+/* ── NAV OVERLAY CLOSE BUTTON ── */
+.nav-overlay-close {
+  position: absolute; top: 24px; right: 24px;
+  background: none; border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-primary); font-size: 20px;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.nav-overlay-close:hover { border-color: rgba(251,191,36,0.5); color: var(--gold-primary); }

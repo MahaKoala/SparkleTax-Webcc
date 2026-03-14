@@ -45,9 +45,9 @@ document.addEventListener('DOMContentLoaded', function () {
     isOpen ? closeMenu() : openMenu();
   });
 
-  // Close on overlay link click
-  overlay.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', closeMenu);
+  // Close on overlay link click or close button click
+  overlay.querySelectorAll('a, #nav-overlay-close').forEach(function (el) {
+    el.addEventListener('click', closeMenu);
   });
 
   // Close on Escape key
